@@ -36,9 +36,11 @@ if uploaded_file is not None:
     if st.button("🔍 Lancer la prédiction"):
         with st.spinner("Envoi du fichier à l'API et génération des prédictions..."):
             try:
+                # URL publique de ton FastAPI Render
+                API_URL = "https://billet-predictor-api.onrender.com/predict-file/"
                 # Envoi du fichier à FastAPI
                 response = requests.post(
-                    "http://127.0.0.1:8000/predict-file/",
+                    API_URL,
                     files={"file": (uploaded_file.name, uploaded_file, "text/csv")}
                 )
 
